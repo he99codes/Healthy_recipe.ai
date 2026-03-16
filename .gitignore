@@ -1,0 +1,51 @@
+# Environment & Secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv
+*.egg-info/
+dist/
+build/
+
+# Models (HF Transformers downloads large models - exclude from git)
+models/**/*.bin
+models/**/*.safetensors
+models/**/*.model
+*.pt
+*.pth
+
+# Datasets
+datasets/**/*.csv
+datasets/**/*.json
+datasets/**/*.parquet
+
+# Jupyter & IDE
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Audio files (can be large)
+*.wav
+*.mp3
+*.m4a

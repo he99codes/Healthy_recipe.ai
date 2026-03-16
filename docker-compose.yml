@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  recipe-health:
+    build:
+      context: .
+      dockerfile: recipe_health_ai/Dockerfile
+    ports:
+      - "7860:7860"
+    environment:
+      - GRADIO_SERVER_NAME=0.0.0.0
+      - GRADIO_SERVER_PORT=7860
+      - WHISPER_MODEL_SIZE=base
+      - WHISPER_DEVICE=cpu
+      - LOG_LEVEL=INFO
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./recipe_health_ai/models:/app/models
+      - ./recipe_health_ai/logs:/app/logs
+      - ./recipe_health_ai/.cache:/app/.cache
+    restart: unless-stopped
+    # Uncomment for GPU support (requires nvidia-docker)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+# To run with GPU:
+# docker-compose -f docker-compose.yml up
+# 
+# To run with custom environment:
+# docker-compose -f docker-compose.yml up -e WHISPER_MODEL_SIZE=tiny
+#
+# To build without cache:
+# docker-compose build --no-cache
